@@ -11,12 +11,15 @@ header{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-
 <h1 id="title">PowerNest for Android</h1><p id="intro">Track electricity use, bills and remaining units for each meter. Keep your household in sync.</p>
 <section hidden id="invite"><p>Sign in or create an account with the email your family invited. Confirm your name to join.</p>
 <a id="open">Open PowerNest</a></section>
-<a href="https://github.com/adnan6401/PowerNest-Downloads/releases/download/v0.4.1/PowerNest-0.4.1.apk" id="download">Download Android app</a>
+<a href="https://github.com/adnan6401/PowerNest-Downloads/releases/download/v0.4.2/PowerNest-0.4.2.apk" id="download">Download Android app</a>
+<div id="install" hidden role="status"><b>Check Downloads in your browser</b><p>When the download finishes, tap the APK in Downloads, then choose Install or Update. Keep your existing app installed.</p></div>
+<details><summary>Updating the original PowerNest test app?</summary><p>Only for phones that originally installed the test APK, regardless of phone model. Use this matching update to keep your local data.</p><a id="pixel" href="https://github.com/adnan6401/PowerNest-Downloads/releases/download/v0.4.2/PowerNest-0.4.2-Pixel.apk">Update original test app</a></details>
 <p id="steps" hidden>After installation, return to this page and tap <b>Open PowerNest</b>.</p>
 <details hidden id="backup"><summary>Need the invitation code?</summary><p>In Settings → Family Sharing, select Join household and paste this code.</p><code id="token"></code><button id="copy">Copy code</button></details>
 <small id="privacy" hidden>Only the invited email can join. Invitations expire in seven days. Keep the link private.</small>
 </main><script>
 const get=id=>document.getElementById(id), code=location.hash.slice(1);
+for(const id of ['download','pixel'])get(id).onclick=()=>{get('install').hidden=false;get('install').scrollIntoView({block:'nearest'});};
 if(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(code)){
  get('intro').hidden=true;
  get('steps').hidden=get('privacy').hidden=false;
@@ -27,8 +30,10 @@ if(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(code))
  get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);get('copy').textContent='Copied'}catch{get('copy').textContent='Select the code above to copy it'}};
 }else if(location.hash){get('title').textContent='Check your invitation link'}
 fetch('https://api.github.com/repos/adnan6401/PowerNest-Downloads/releases/latest',{referrerPolicy:'no-referrer',credentials:'omit'}).then(r=>r.json()).then(r=>{
- if(!/^v\d+\.\d+\.\d+$/.test(r.tag_name)||r.draft||r.prerelease||!/^Build: (\d+)/m.test(r.body)||Number(r.body.match(/^Build: (\d+)/m)[1])<24)return;
+ if(!/^v\d+\.\d+\.\d+$/.test(r.tag_name)||r.draft||r.prerelease||!/^Build: (\d+)/m.test(r.body)||Number(r.body.match(/^Build: (\d+)/m)[1])<25)return;
  const url='https://github.com/adnan6401/PowerNest-Downloads/releases/download/'+r.tag_name+'/PowerNest-'+r.tag_name.slice(1)+'.apk';
  if(r.assets.some(a=>a.state==='uploaded'&&a.browser_download_url===url))get('download').href=url;
+ const pixel=url.replace(/\.apk$/,'-Pixel.apk');
+ if(r.assets.some(a=>a.state==='uploaded'&&a.browser_download_url===pixel))get('pixel').href=pixel;
 }).catch(()=>{});
 </script></body></html>
